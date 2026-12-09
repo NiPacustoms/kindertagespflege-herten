@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kindertagespflege Herten – Anmelden (Entwurf)</title>
-<meta name="description" content="Anmelden bei Kindertagespflege Herten: für Tagespflegepersonen und für Eltern, mit Code per E-Mail statt Passwort. Entwurf zum Drüberschauen.">
+<title>Kindertagespflege Herten – Anmelden für Tagespflegepersonen (Entwurf)</title>
+<meta name="description" content="Anmelden bei Kindertagespflege Herten: für Tagespflegepersonen, mit Code per E-Mail statt Passwort. Entwurf zum Drüberschauen.">
 <meta name="theme-color" content="#FAFCFF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kindertagespflege Herten – Anmelden">
-<meta property="og:description" content="Anmelden bei Kindertagespflege Herten: für Tagespflegepersonen und für Eltern, mit Code per E-Mail statt Passwort. Entwurf zum Drüberschauen.">
+<meta property="og:title" content="Kindertagespflege Herten – Anmelden für Tagespflegepersonen">
+<meta property="og:description" content="Anmelden bei Kindertagespflege Herten: für Tagespflegepersonen, mit Code per E-Mail statt Passwort. Entwurf zum Drüberschauen.">
 <meta property="og:image" content="https://nipacustoms.github.io/kindertagespflege-herten/img/og.jpg">
 <meta property="og:url" content="https://nipacustoms.github.io/kindertagespflege-herten/login.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23fff'/%3E%3Crect x='6' y='26' width='16' height='16' rx='3' fill='%231E9E5A'/%3E%3Ccircle cx='34' cy='34' r='8.5' fill='%23E5392F'/%3E%3Cpath d='M14 22l10-17 10 17z' fill='%231F6FEB'/%3E%3C/svg%3E">
@@ -110,10 +110,6 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <sc-if value="{{is0}}" hint-placeholder-val="{{ true }}">
 <section class="obstep" aria-labelledby="lg-h0">
 <h1 id="lg-h0" class="obh1" style="margin: 0 0 20px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">Anmelden</h1>
-<div role="radiogroup" aria-label="Wer meldet sich an?" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF4FB; margin: 0 0 18px; max-width: 420px">
-<button type="button" role="radio" aria-checked="{{tpSel}}" onClick="{{setTp}}" style="{{tpStyle}}">Tagespflegeperson</button>
-<button type="button" role="radio" aria-checked="{{elSel}}" onClick="{{setEl}}" style="{{elStyle}}">Eltern</button>
-</div>
 <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: #4A5B69; max-width: 52ch">{{p0}}</p>
 <form onSubmit="{{sendCode}}" novalidate>
 <label for="lg-id" style="display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700">E-Mail-Adresse</label>
@@ -122,11 +118,8 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <button type="submit" aria-busy="{{busyStr}}" style="{{sendStyle}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="lgspin" aria-hidden="true"></span></sc-if>{{sendLabel}}</button>
 </form>
 <p style="margin: 24px 0 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #5E6F7D; max-width: 52ch"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="4" y="9" width="12" height="8.5" rx="2" stroke="#5E6F7D" stroke-width="2.2" fill="none"></rect><path d="M6.8 9V6.6a3.2 3.2 0 0 1 6.4 0V9" stroke="#5E6F7D" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg><span>Kein Passwort, keine Werbung. Die Adresse nutzen wir nur zum Anmelden und für Nachrichten zu Anfragen.</span></p>
-<sc-if value="{{isTp}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69">Noch kein Profil? <a href="onboarding.html" style="display: inline-block; padding: 11px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Profil anlegen</a></p>
-</sc-if>
-<sc-if value="{{isEl}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69; max-width: 52ch">Zum ersten Mal hier? Mit dem Code legen wir euren Zugang gleich an. Anfragen könnt ihr auch ohne Anmeldung stellen.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A5B69; max-width: 52ch">Ihr seid Eltern? Ihr braucht keine Anmeldung. <a href="index.html" style="display: inline-block; padding: 11px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Tagespflegen ansehen</a></p>
 </sc-if>
 </section>
 </sc-if>
@@ -147,7 +140,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <button type="button" onClick="{{resend}}" aria-disabled="{{waitStr}}" style="{{resendStyle}}">{{resendLabel}}</button>
 <span aria-live="polite" style="font-size: 14px; color: #116B33; font-weight: 700">{{resentText}}</span>
 </div>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #5E6F7D; max-width: 52ch">Nichts angekommen? Schau im Spam-Ordner nach.<sc-if value="{{isTp}}" hint-placeholder-val="{{ true }}"> <a href="#" data-ph="Hilfe, wenn die Adresse nicht mehr stimmt" style="display: inline-block; padding: 12px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Adresse stimmt nicht mehr?</a></sc-if></p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #5E6F7D; max-width: 52ch">Nichts angekommen? Schau im Spam-Ordner nach. <a href="#" data-ph="Hilfe, wenn die Adresse nicht mehr stimmt" style="display: inline-block; padding: 12px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Adresse stimmt nicht mehr?</a></p>
 </section>
 </sc-if>
 
@@ -180,42 +173,6 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 </section>
 </sc-if>
 
-<sc-if value="{{inEl}}" hint-placeholder-val="{{ false }}">
-<section class="obstep" aria-label="Bereich für Eltern">
-<h1 class="obh1 lgh" tabindex="-1" style="margin: 0 0 22px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; outline: none">Euer Bereich.</h1>
-<p role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{inMsg}}</p>
-<div style="display: grid; gap: 14px">
-<div style="border: 1px solid #DCE5EF; border-radius: 16px; padding: 20px 22px; background: #FFFFFF">
-<h2 style="margin: 0 0 12px; font-size: 19px; font-weight: 800">Merkliste</h2>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px">
-<sc-for list="{{saved}}" as="m" hint-placeholder-count="2">
-<li style="display: flex; gap: 8px; align-items: stretch">
-<a href="profil.html?t={{m.i}}" class="obrow mk" style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; min-height: 64px; color: #14212B; background: #FAFCFF; border: 1px solid #DCE5EF; border-radius: 14px; text-decoration: none">
-<span class="{{m.thumb}}" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 10px; background-color: #EEF4FB"></span>
-<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px; line-height: 1.2">{{m.name}}</span><span style="{{m.subStyle}}">{{m.sub}}</span></span>
-</a>
-<button type="button" onClick="{{m.remove}}" aria-label="{{m.removeLabel}}" style="flex: none; width: 48px; border-radius: 14px; border: 1px solid #DCE5EF; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#4A5B69" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
-</li>
-</sc-for>
-</ul>
-<sc-if value="{{noSaved}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A5B69">Eure Merkliste ist leer. <a href="index.html" style="display: inline-block; padding: 10px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Tagespflegen ansehen</a></p></sc-if>
-</div>
-<div style="border: 1px solid #DCE5EF; border-radius: 16px; padding: 20px 22px; background: #FFFFFF">
-<h2 style="margin: 0 0 6px; font-size: 19px; font-weight: 800">Eure Anfragen</h2>
-<ul style="list-style: none; margin: 0; padding: 0">
-<li style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #DCE5EF"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">Bärenhöhle</span><span style="font-size: 14px; color: #4A5B69">Gesendet am 3. Dezember</span></span><span style="font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: #DCF5E5; color: #116B33">Antwort erhalten</span></li>
-<li style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 12px 0"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 16px">Balus Rasselbande</span><span style="font-size: 14px; color: #4A5B69">Gesendet am 6. Dezember</span></span><span style="font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px; border: 1px solid #C4D1DF; color: #4A5B69">Antwort offen</span></li>
-</ul>
-<p style="margin: 6px 0 0; font-size: 13px; color: #5E6F7D">Beispieldaten im Entwurf.</p>
-</div>
-<div style="border: 1px solid #DCE5EF; border-radius: 16px; padding: 20px 22px; background: #FFFFFF; display: flex; gap: 16px; align-items: center; justify-content: space-between">
-<div style="min-width: 0"><h2 id="lg-alarm" style="margin: 0 0 4px; font-size: 19px; font-weight: 800">Platz-Alarm</h2><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A5B69">{{alarmText}}</p></div>
-<button type="button" role="switch" aria-checked="{{alarmOn}}" aria-labelledby="lg-alarm" onClick="{{toggleAlarm}}" style="flex: none; width: 60px; height: 46px; padding: 6px 0; border: 0; background: none; cursor: pointer"><span style="{{alarmTrack}}"><span style="{{alarmKnob}}"></span></span></button>
-</div>
-<p style="margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: #4A5B69"><strong style="color: #14212B">Wichtig:</strong> Euren Bedarf meldet ihr zeitgleich beim Jugendamt über <a href="#" data-ph="TPF-Online der Stadt Herten" style="display: inline-block; padding: 11px 0; color: #1456C8; font-weight: 700">TPF-Online</a>.</p>
-</div>
-</section>
-</sc-if>
 
 </div>
 <footer style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px; font-weight: 700"><a href="#" data-ph="Impressum" style="display: inline-flex; align-items: center; min-height: 44px; color: #5E6F7D; text-decoration: none">Impressum</a><a href="#" data-ph="Datenschutz" style="display: inline-flex; align-items: center; min-height: 44px; color: #5E6F7D; text-decoration: none">Datenschutz</a></footer>
@@ -239,7 +196,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <script>
 window.__dcSrc = function (DCLogic) {
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { role: 'tp', step: 0, id: '', code: '', resent: false, wait: 0, busy: false, err: '', cerr: '', keep: true, ans: {}, saved: [1, 2, 9], alarm: true }; }
+  constructor(p) { super(p); this.state = { step: 0, id: '', code: '', resent: false, wait: 0, busy: false, err: '', cerr: '', keep: true, ans: {} }; }
   renderVals() {
     const P = 'Privathaushalt', G9 = 'Großtagespflege';
     const L = [
@@ -264,13 +221,12 @@ class Component extends DCLogic {
       { n: 'Wir sind eins', i: 'W', p: 'Nicole Illes', s: 'Siedlungsstraße 13', z: '45699', k: P, d: 'Langenbochum', a: 8, e: 15, t: 'Mo–Fr 08:00–15:00 Uhr', pets: 'Spanischer Wasserhund (nicht in den Betreuungsräumen)', web: 'Instagram', tel: '0152 23087808', mail: 'nicole@hertenerkinder.de' },
       { n: 'Zechenzwerge', i: 'Z', p: 'Sabrina Schramke, Nathalie Herbst', s: 'Langenbochumer Str. 191', z: '45701', k: G9, d: 'Langenbochum', a: 7.5, e: 15, t: 'Mo–Fr 07:30–15:00 Uhr', pets: 'Maltipoo-Hündin', web: 'zechenzwerge.de · Instagram', tel: '0174 8258714', mail: 'info@zechenzwerge.de', free: 'Alle 9 Plätze belegt, Anfragen für 2027', note: 'Großtagespflege an der Kranzplatte, eröffnet im Juni 2025, für Kinder von einem bis drei Jahren. Tagesablauf und pädagogisches Konzept stehen auf der eigenen Website.' }
     ];
-const st = this.state, step = st.step, tp = st.role === 'tp';
+const st = this.state, step = st.step;
     const set = (o) => this.setState(o);
     const val = (e) => (e && e.target ? String(e.target.value) : '');
     const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
     const idOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(st.id), codeOk = st.code.length === 6, busy = st.busy;
     const foc = (id) => { if (typeof window !== 'undefined' && window.__dcSrc) setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 30); };
-    const seg = (on) => 'font-family: inherit; font-size: 16px; font-weight: 800; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer; ' + (on ? 'background: #1A63D6; color: #FFFFFF; box-shadow: 0 2px 8px rgba(24,52,90,0.04)' : 'background: none; color: #3D4E5C');
     const field = (bad) => 'width: 100%; box-sizing: border-box; min-height: 54px; padding: 0 16px; background: #FFFFFF; color: #14212B; border-radius: 12px; font-size: 17px; border: ' + (bad ? '2px solid #C62828' : '1px solid #C4D1DF');
     const msg = (bad) => 'margin: 10px 0 22px; font-size: 14px; line-height: 1.5; ' + (bad ? 'font-weight: 700; color: #C62828' : 'color: #5E6F7D');
     const verify = (c) => {
@@ -282,14 +238,6 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
       }, 800);
     };
     const mmss = '0:' + (st.wait < 10 ? '0' : '') + st.wait;
-    const FREE = { 1: '1 Platz frei ab Februar 2027', 2: '2 Plätze frei ab sofort', 9: '1 Platz frei ab März 2027' };
-    const saved = st.saved.map((i) => ({
-      i: i, name: L[i].n, thumb: 'pic a' + i,
-      sub: 'Herten-' + L[i].d + ' · ' + (FREE[i] || 'Freie Plätze noch nicht gemeldet'),
-      subStyle: 'font-size: 14px; font-weight: 700; color: ' + (FREE[i] ? '#116B33' : '#5E6F7D'),
-      removeLabel: L[i].n + ' von der Merkliste nehmen',
-      remove: () => set({ saved: st.saved.filter((k) => k !== i) })
-    }));
     const REQ = [['Familie aus Herten-Süd', 'Kind 14 Monate · Betreuung ab Februar · heute, 08:12 Uhr'], ['Familie aus Herten-Mitte', 'Kind 2 Jahre · Betreuung ab März · gestern, 19:40 Uhr']];
     const reqs = REQ.map((q, k) => {
       const done = !!st.ans[k];
@@ -302,10 +250,8 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
     const open = reqs.filter((q) => !q.done).length;
     const on = st.alarm;
     return {
-      is0: step === 0, is1: step === 1, isIn: step === 2, isOut: step !== 2, inTp: step === 2 && tp, inEl: step === 2 && !tp, isTp: tp, isEl: !tp,
-      tpSel: tp ? 'true' : 'false', elSel: tp ? 'false' : 'true', tpStyle: seg(tp), elStyle: seg(!tp),
-      setTp: () => set({ role: 'tp' }), setEl: () => set({ role: 'el' }),
-      p0: tp ? 'Du pflegst dein Profil, meldest freie Plätze und beantwortest Anfragen von Eltern.' : 'Ihr seht eure Merkliste und eure Anfragen und bekommt Bescheid, sobald ein Platz frei wird.',
+      is0: step === 0, is1: step === 1, isIn: step === 2, isOut: step !== 2, inTp: step === 2,
+      p0: 'Für Tagespflegepersonen. Du pflegst dein Profil, meldest freie Plätze und beantwortest Anfragen von Eltern.',
       id: st.id, initial: st.id.charAt(0) || '?', setId: (e) => set({ id: val(e).trim(), err: '' }),
       idBad: st.err ? 'true' : 'false', idStyle: field(!!st.err), idMsgStyle: msg(!!st.err),
       idMsg: st.err || 'Wir schicken einen sechsstelligen Code an diese Adresse.',
@@ -334,15 +280,8 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
       logout: () => set({ step: 0, code: '', resent: false, wait: 0, busy: false }),
       inMsg: 'Du bist angemeldet.',
       reqs: reqs, openLabel: open === 0 ? 'Alle beantwortet' : open === 1 ? '1 offen' : open + ' offen',
-      saved: saved, noSaved: saved.length === 0,
-      alarmOn: on ? 'true' : 'false', toggleAlarm: () => set({ alarm: !on }),
-      alarmText: on ? 'Ihr bekommt eine E-Mail, sobald in Herten ein Platz frei wird.' : 'Ausgeschaltet. Ihr bekommt keine E-Mail zu freien Plätzen.',
-      alarmTrack: 'display: block; box-sizing: border-box; position: relative; width: 60px; height: 34px; border-radius: 999px; border: 1px solid ' + (on ? '#15803D; background: #15803D' : '#B3C2D2; background: #E8EFF7'),
-      alarmKnob: 'position: absolute; top: 2px; left: ' + (on ? '29px' : '3px') + '; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(24,52,90,0.07); transition: left .2s',
-      sideImg: tp ? 'sk7' : 'sk8',
-      sideAlt: tp ? 'Paper-Art: Häuserreihe auf grünen Hügeln, über jedem Haus eine Standort-Markierung' : 'Paper-Art: Kindertisch mit Bausteinen und zwei Tassen, daneben zwei Stühle',
-      sideTitle: tp ? 'Nach dem Anmelden' : 'Das habt ihr davon',
-      side: tp ? ['Freie Plätze in zehn Sekunden melden', 'Anfragen von Eltern an einem Ort', 'Profil jederzeit ändern, auch am Handy'] : ['Tagespflegen merken und vergleichen', 'Sehen, wer schon geantwortet hat', 'Bescheid bekommen, wenn ein Platz frei wird']
+      sideImg: 'sk7', sideAlt: 'Paper-Art: Häuserreihe auf grünen Hügeln, über jedem Haus eine Standort-Markierung', sideTitle: 'Nach dem Anmelden',
+      side: ['Freie Plätze in zehn Sekunden melden', 'Anfragen von Eltern an einem Ort', 'Profil jederzeit ändern, auch am Handy']
     };
   }
   componentDidMount() {
