@@ -32,7 +32,11 @@ input,select,textarea{font:inherit}
 .ftoggle,.mtoggle{display:none}
 .skip{position:absolute;left:-999px;top:12px;z-index:50;padding:10px 14px;border-radius:8px;background:#fff;font-weight:700}.skip:focus{left:12px}
 section[id],#anfrage{scroll-margin-top:84px!important}
-@media (max-width:700px){.brand{font-size:17px!important}.brand svg{width:34px;margin-right:6px!important}.hbar{gap:2px 10px!important}.mtoggle{display:inline-flex}.mnav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:0!important;padding:4px 0 10px}.mnav.open{display:flex!important}.mcta{margin-top:8px}.ftoggle{display:inline-flex}.fwrap{display:none}.fwrap.open{display:block}.stk{height:380px!important;margin-top:150px}.stk>div{transform:rotateX(58deg) rotateZ(-34deg) scale(.54)!important}}
+@media (max-width:1439px){.brand{font-size:24px!important}.mnav{gap:4px 16px!important}}
+@media (max-width:1319px){.mtoggle{display:inline-flex}.mnav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:0!important;padding:4px 0 10px}.mnav.open{display:flex!important}.mcta{margin-top:8px}}
+@media (max-width:700px){.brand{font-size:17px!important}.brand svg{width:34px;margin-right:6px!important}.hbar{gap:2px 10px!important}.ftoggle{display:inline-flex}.fwrap{display:none}.fwrap.open{display:block}.stk{height:380px!important;margin-top:150px}.stk>div{transform:rotateX(58deg) rotateZ(-34deg) scale(.54)!important}}
+@media (max-width:380px){.mlabel{display:none}.mtoggle{padding:0 13px!important}.brand{font-size:16px!important}}
+@media (max-width:340px){.brand{font-size:15px!important}.brand svg{width:30px}}
 .obgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:inherit}
 .obstep{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
 .obrow{transition:border-color .2s,background-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}.obrow:hover{border-color:#1A63D6!important;transform:translateX(3px)}
@@ -102,7 +106,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <header style="position: sticky; top: 0; z-index: 25; background: rgba(250,252,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #EEF4FB">
 <div class="hbar" style="padding: 10px 4%; display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; justify-content: space-between">
 <a href="#start" class="brand" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 27px; letter-spacing: -0.02em; text-decoration: none; color: #14212B; display: inline-flex; flex-wrap: wrap; align-items: center; min-height: 44px"><svg width="50" height="18" viewBox="0 0 50 18" aria-hidden="true" style="flex: none; margin-right: 10px"><rect x="0" y="2" width="14" height="14" rx="3" fill="#1E9E5A"></rect><circle cx="25" cy="9" r="7.5" fill="#E5392F"></circle><path d="M35 16.5l7.5-14.5 7.5 14.5z" fill="#1F6FEB"></path></svg>Kindertagespflege&nbsp;<span style="color: #E5392F">Herten</span></a>
-<button type="button" class="mtoggle" aria-expanded="{{mOpen}}" aria-controls="hauptmenu" onClick="{{toggleM}}" style="align-items: center; gap: 9px; font-family: inherit; font-size: 15px; font-weight: 800; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #B3C2D2; background: none; color: #14212B; cursor: pointer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="#14212B" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg>Menü</button>
+<button type="button" class="mtoggle" aria-label="Menü" aria-expanded="{{mOpen}}" aria-controls="hauptmenu" onClick="{{toggleM}}" style="align-items: center; gap: 9px; font-family: inherit; font-size: 15px; font-weight: 800; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #B3C2D2; background: none; color: #14212B; cursor: pointer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="#14212B" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><span class="mlabel">Menü</span></button>
 <nav id="hauptmenu" class="{{mCls}}" aria-label="Hauptmenü" style="display: flex; gap: 4px 24px; font-weight: 700; font-size: 15px; flex-wrap: wrap; align-items: center">
 <a href="#finden" onClick="{{closeM}}" style="color: #14212B; text-decoration: none; padding: 13px 0">Tagespflege finden</a>
 <a href="#weg" onClick="{{closeM}}" style="color: #3D4E5C; text-decoration: none; padding: 13px 0">So kommt ihr zum Platz</a>
@@ -158,7 +162,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 
 <section id="finden" style="padding: 64px 4% 80px; border-top: 1px solid #EEF4FB; scroll-margin-top: 0">
 <h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; font-weight: 800; letter-spacing: -0.025em">Tagespflege finden</h2>
-<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.5; color: #4A5B69; max-width: 62ch">Wähle einen Stadtteil und was dir wichtig ist. Jede Platzangabe zeigt, wann sie gemeldet wurde, und verschwindet nach 60 Tagen ohne Bestätigung.</p>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.5; color: #4A5B69; max-width: 62ch">Wählt einen Stadtteil und was euch wichtig ist. Jede Platzangabe zeigt, wann sie gemeldet wurde, und verschwindet nach 60 Tagen ohne Bestätigung.</p>
 <button type="button" class="ftoggle fbtn" aria-expanded="{{fOpen}}" aria-controls="filterbox" onClick="{{toggleF}}" style="align-items: center; gap: 10px; font-family: inherit; font-size: 16px; font-weight: 800; min-height: 50px; padding: 0 20px; margin-bottom: 16px; border-radius: 999px; border: 1px solid #B3C2D2; background: #FFFFFF; color: #14212B; cursor: pointer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="#14212B" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg>{{fLabel}}</button>
 <div id="filterbox" class="{{fCls}}">
 <div role="group" aria-label="Stadtteil" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px">
@@ -210,7 +214,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center; padding: 24px 0 80px">
 <div class="st" style="flex: 1 1 380px; min-width: 0">
 <h3 style="margin: 0 0 14px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Schritt 1: Stöbern</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4E5C; max-width: 50ch">Dreh die Spirale und schau dir an, wer in eurer Nähe betreut. 20 Tagespflegen in sechs Stadtteilen, vom Privathaushalt mit fünf Kindern bis zur Großtagespflege mit neun.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4E5C; max-width: 50ch">Dreht die Spirale und schaut euch an, wer in eurer Nähe betreut. 20 Tagespflegen in sechs Stadtteilen, vom Privathaushalt mit fünf Kindern bis zur Großtagespflege mit neun.</p>
 </div>
 <div class="sv sk7" role="img" aria-label="Paper-Art: Häuserreihe auf grünen Hügeln, über jedem Haus eine Standort-Markierung" style="flex: 1 1 420px; height: 320px; border-radius: 20px; background-size: cover; background-position: center; background-color: #EAF2FE"></div>
 </div>
@@ -321,7 +325,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <div><label for="f-ab" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Betreuung ab</label><select id="f-ab" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"><option>Ab sofort</option><option>Februar 2027</option><option>März 2027</option><option>April 2027</option><option>August 2027</option><option>Später</option></select></div>
 <div><label for="f-std" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Stunden pro Woche</label><select id="f-std" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"><option>Bis 15</option><option>15 bis 25</option><option>25 bis 35</option><option>Über 35</option></select></div>
 </div>
-<div><label for="f-name" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Dein Name</label><input id="f-name" type="text" autocomplete="name" required style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
+<div><label for="f-name" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Name</label><input id="f-name" type="text" autocomplete="name" required style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
 <div><label for="f-kontakt" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">E-Mail oder Telefon</label><input id="f-kontakt" type="text" required pattern="\S+@\S+\.\S+|[0-9 +\(\)\/\-]{6,}" title="Bitte eine E-Mail-Adresse oder Telefonnummer angeben" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
 <div><label for="f-text" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Nachricht (freiwillig)</label><textarea id="f-text" rows="3" style="width: 100%; box-sizing: border-box; padding: 10px 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px; resize: vertical"></textarea></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3D4E5C"><input type="checkbox" required style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: #1A63D6"><span>Ich bin einverstanden, dass meine Angaben an {{formTo}} gehen.</span></label>
@@ -450,7 +454,18 @@ const PH = [];
     };
   }
   componentDidMount() {
-    this._key = (e) => { if (e.key === 'Escape' && this.state.ask !== null) this.setState({ ask: null }); };
+    this._key = (e) => {
+      if (this.state.ask === null) return;
+      if (e.key === 'Escape') { this.setState({ ask: null }); return; }
+      if (e.key !== 'Tab') return;
+      const box = document.querySelector('[role="dialog"]'); if (!box) return;
+      const els = [].slice.call(box.querySelectorAll('a[href], button, input, select, textarea')).filter((x) => !x.disabled && x.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1], cur = document.activeElement;
+      if (!box.contains(cur)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener('keydown', this._key);
   }
   componentWillUnmount() { document.removeEventListener('keydown', this._key); }

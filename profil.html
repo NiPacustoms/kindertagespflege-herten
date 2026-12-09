@@ -32,7 +32,11 @@ input,select,textarea{font:inherit}
 .ftoggle,.mtoggle{display:none}
 .skip{position:absolute;left:-999px;top:12px;z-index:50;padding:10px 14px;border-radius:8px;background:#fff;font-weight:700}.skip:focus{left:12px}
 section[id],#anfrage{scroll-margin-top:84px!important}
-@media (max-width:700px){.brand{font-size:17px!important}.brand svg{width:34px;margin-right:6px!important}.hbar{gap:2px 10px!important}.mtoggle{display:inline-flex}.mnav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:0!important;padding:4px 0 10px}.mnav.open{display:flex!important}.mcta{margin-top:8px}.ftoggle{display:inline-flex}.fwrap{display:none}.fwrap.open{display:block}.stk{height:380px!important;margin-top:150px}.stk>div{transform:rotateX(58deg) rotateZ(-34deg) scale(.54)!important}}
+@media (max-width:1439px){.brand{font-size:24px!important}.mnav{gap:4px 16px!important}}
+@media (max-width:1319px){.mtoggle{display:inline-flex}.mnav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:0!important;padding:4px 0 10px}.mnav.open{display:flex!important}.mcta{margin-top:8px}}
+@media (max-width:700px){.brand{font-size:17px!important}.brand svg{width:34px;margin-right:6px!important}.hbar{gap:2px 10px!important}.ftoggle{display:inline-flex}.fwrap{display:none}.fwrap.open{display:block}.stk{height:380px!important;margin-top:150px}.stk>div{transform:rotateX(58deg) rotateZ(-34deg) scale(.54)!important}}
+@media (max-width:380px){.mlabel{display:none}.mtoggle{padding:0 13px!important}.brand{font-size:16px!important}}
+@media (max-width:340px){.brand{font-size:15px!important}.brand svg{width:30px}}
 .obgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:inherit}
 .obstep{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
 .obrow{transition:border-color .2s,background-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}.obrow:hover{border-color:#1A63D6!important;transform:translateX(3px)}
@@ -139,7 +143,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <div><label for="f-ab" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Betreuung ab</label><select id="f-ab" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"><option>Ab sofort</option><option>Februar 2027</option><option>März 2027</option><option>April 2027</option><option>August 2027</option><option>Später</option></select></div>
 <div><label for="f-std" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Stunden pro Woche</label><select id="f-std" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"><option>Bis 15</option><option>15 bis 25</option><option>25 bis 35</option><option>Über 35</option></select></div>
 </div>
-<div><label for="f-name" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Dein Name</label><input id="f-name" type="text" autocomplete="name" required style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
+<div><label for="f-name" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Name</label><input id="f-name" type="text" autocomplete="name" required style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
 <div><label for="f-kontakt" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">E-Mail oder Telefon</label><input id="f-kontakt" type="text" required pattern="\S+@\S+\.\S+|[0-9 +\(\)\/\-]{6,}" title="Bitte eine E-Mail-Adresse oder Telefonnummer angeben" style="width: 100%; min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px"></div>
 <div><label for="f-text" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #3D4E5C">Nachricht (freiwillig)</label><textarea id="f-text" rows="3" style="width: 100%; box-sizing: border-box; padding: 10px 12px; background: #EEF4FB; color: #14212B; border: 1px solid #C4D1DF; border-radius: 8px; resize: vertical"></textarea></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3D4E5C"><input type="checkbox" required style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: #1A63D6"><span>Ich bin einverstanden, dass meine Angaben an {{formTo}} gehen.</span></label>
@@ -181,7 +185,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 </section>
 
 <section style="padding: 72px 4%; border-top: 1px solid #EEF4FB">
-<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 56px">
 <div>
 <h2 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Schließzeiten und Vertretung</h2>
 <p style="margin: 0 0 8px; font-size: 17px; line-height: 1.6; color: #3D4E5C">[Schließzeiten 2027 eintragen]</p>
