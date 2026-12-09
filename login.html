@@ -38,6 +38,10 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 .obrow{transition:border-color .2s,background-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}.obrow:hover{border-color:#1A63D6!important;transform:translateX(3px)}
 .obin{transition:border-color .2s,box-shadow .2s}.obin:focus{border-color:#1A63D6!important;outline:none;box-shadow:0 0 0 3px rgba(26,99,214,.35)}
 .obin::placeholder{color:#7A8997}
+.obin{caret-color:#1A63D6}
+.lgspin{flex:none;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:lgrot .7s linear infinite}
+@keyframes lgrot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lgspin{animation-duration:2.4s}}
 @container (max-width:820px){.obgrid{grid-template-columns:minmax(0,1fr)}.obpv{display:none!important}.obpv.last{display:flex!important}.obh1{font-size:30px!important}.oblabels{display:none}}
 .rise{animation:rise 1s cubic-bezier(.16,1,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
@@ -94,61 +98,63 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <div class="obroot" style="container-type: inline-size; min-height: 900px; font-family: Figtree, system-ui, sans-serif; color: #14212B; background: #FAFCFF; font-variant-numeric: tabular-nums">
 <div class="obgrid">
 
-<main style="box-sizing: border-box; min-width: 0; padding: 26px clamp(20px, 6%, 72px) 36px; display: flex; flex-direction: column; gap: 28px">
+<main style="box-sizing: border-box; min-width: 0; padding: 26px clamp(20px, 6%, 72px) 18px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between">
 <a href="index.html" class="brand" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; text-decoration: none; color: #14212B; display: inline-flex; flex-wrap: wrap; align-items: center; min-height: 44px"><svg width="50" height="18" viewBox="0 0 50 18" aria-hidden="true" style="flex: none; margin-right: 10px"><rect x="0" y="2" width="14" height="14" rx="3" fill="#1E9E5A"></rect><circle cx="25" cy="9" r="7.5" fill="#E5392F"></circle><path d="M35 16.5l7.5-14.5 7.5 14.5z" fill="#1F6FEB"></path></svg>Kindertagespflege&nbsp;<span style="color: #E5392F">Herten</span></a>
-<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{logout}}" style="font-family: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #B3C2D2; background: none; color: #14212B; cursor: pointer">Abmelden</button></sc-if>
+<sc-if value="{{isOut}}" hint-placeholder-val="{{ true }}"><a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 700; color: #3D4E5C; text-decoration: none"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3l-6 6 6 6" stroke="#3D4E5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>Zur Startseite</a></sc-if>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0"><span style="display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; font-weight: 700; color: #4A5B69"><span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EEF4FB; color: #14212B; display: flex; align-items: center; justify-content: center; font-weight: 800; text-transform: uppercase">{{initial}}</span><span style="max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Angemeldet als </span>{{id}}</span></span><button type="button" class="rbtn" onClick="{{logout}}" style="font-family: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #B3C2D2; background: none; color: #14212B; cursor: pointer">Abmelden</button></div></sc-if>
 </div>
 
 <div style="width: 100%; max-width: 580px; margin: auto 0; display: flex; flex-direction: column">
 
 <sc-if value="{{is0}}" hint-placeholder-val="{{ true }}">
-<section class="obstep">
-<div role="tablist" aria-label="Wer meldet sich an?" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
-<button type="button" role="tab" aria-selected="{{tpSel}}" onClick="{{setTp}}" style="{{tpStyle}}">Ich bin Tagespflegeperson</button>
-<button type="button" role="tab" aria-selected="{{elSel}}" onClick="{{setEl}}" style="{{elStyle}}">Wir sind Eltern</button>
+<section class="obstep" aria-labelledby="lg-h0">
+<h1 id="lg-h0" class="obh1" style="margin: 0 0 20px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">Anmelden</h1>
+<div role="radiogroup" aria-label="Wer meldet sich an?" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: #EEF4FB; margin: 0 0 18px; max-width: 420px">
+<button type="button" role="radio" aria-checked="{{tpSel}}" onClick="{{setTp}}" style="{{tpStyle}}">Tagespflegeperson</button>
+<button type="button" role="radio" aria-checked="{{elSel}}" onClick="{{setEl}}" style="{{elStyle}}">Eltern</button>
 </div>
-<h1 class="obh1" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">{{h0}}</h1>
-<p style="margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: #4A5B69">{{p0}}</p>
-<form onSubmit="{{sendCode}}" novalidate style="display: grid; gap: 0">
+<p style="margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: #4A5B69; max-width: 52ch">{{p0}}</p>
+<form onSubmit="{{sendCode}}" novalidate>
 <label for="lg-id" style="display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700">E-Mail-Adresse</label>
-<input id="lg-id" class="obin" type="email" inputmode="email" autocomplete="email" placeholder="name@beispiel.de" value="{{id}}" onChange="{{setId}}" style="width: 100%; box-sizing: border-box; min-height: 54px; padding: 0 16px; background: #FFFFFF; color: #14212B; border: 1px solid #C4D1DF; border-radius: 12px; font-size: 17px">
-<p style="margin: 10px 0 22px; font-size: 14px; line-height: 1.5; color: #5E6F7D">Wir schicken einen sechsstelligen Code an diese Adresse. Ein Passwort gibt es nicht.</p>
-<button type="submit" disabled="{{sendOff}}" style="{{sendStyle}}">Code senden</button>
+<input id="lg-id" class="obin" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@beispiel.de" value="{{id}}" onChange="{{setId}}" aria-invalid="{{idBad}}" aria-describedby="lg-id-msg" style="{{idStyle}}">
+<p id="lg-id-msg" role="status" style="{{idMsgStyle}}">{{idMsg}}</p>
+<button type="submit" aria-busy="{{busyStr}}" style="{{sendStyle}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="lgspin" aria-hidden="true"></span></sc-if>{{sendLabel}}</button>
 </form>
+<p style="margin: 24px 0 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #5E6F7D; max-width: 52ch"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="4" y="9" width="12" height="8.5" rx="2" stroke="#5E6F7D" stroke-width="2.2" fill="none"></rect><path d="M6.8 9V6.6a3.2 3.2 0 0 1 6.4 0V9" stroke="#5E6F7D" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg><span>Kein Passwort, keine Werbung. Die Adresse nutzen wir nur zum Anmelden und für Nachrichten zu Anfragen.</span></p>
 <sc-if value="{{isTp}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 26px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69">Noch kein Profil? <a href="onboarding.html" style="display: inline-block; padding: 10px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Profil anlegen</a></p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69">Noch kein Profil? <a href="onboarding.html" style="display: inline-block; padding: 11px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Profil anlegen</a></p>
 </sc-if>
 <sc-if value="{{isEl}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 26px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69">Zum ersten Mal hier? Mit dem Code legen wir euren Zugang gleich an. Anfragen könnt ihr auch ohne Anmeldung stellen.</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #4A5B69; max-width: 52ch">Zum ersten Mal hier? Mit dem Code legen wir euren Zugang gleich an. Anfragen könnt ihr auch ohne Anmeldung stellen.</p>
 </sc-if>
 </section>
 </sc-if>
 
 <sc-if value="{{is1}}" hint-placeholder-val="{{ false }}">
-<section class="obstep">
-<h1 class="obh1" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">Code eingeben.</h1>
-<p style="margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: #4A5B69; overflow-wrap: anywhere">Wir haben einen sechsstelligen Code an <strong style="color: #14212B">{{id}}</strong> geschickt.</p>
+<section class="obstep" aria-labelledby="lg-h1">
+<h1 id="lg-h1" class="obh1" style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">Code eingeben</h1>
+<p style="margin: 0 0 4px; font-size: 18px; line-height: 1.55; color: #4A5B69; overflow-wrap: anywhere">Wir haben einen sechsstelligen Code an <strong style="color: #14212B">{{id}}</strong> geschickt. Er gilt zehn Minuten.</p>
+<button type="button" onClick="{{back}}" style="font-family: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 0; border: 0; background: none; color: #1456C8; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; margin-bottom: 14px">Adresse ändern</button>
 <form onSubmit="{{login}}" novalidate>
 <label for="lg-code" style="display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700">Code aus der E-Mail</label>
-<input id="lg-code" class="obin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{code}}" onChange="{{setCode}}" style="width: 100%; max-width: 300px; box-sizing: border-box; min-height: 72px; padding: 0 0 0 0.45em; text-align: center; background: #FFFFFF; color: #14212B; border: 1px solid #C4D1DF; border-radius: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 0.45em">
-<p style="margin: 10px 0 0; font-size: 14px; color: #5E6F7D">Im Entwurf geht jeder sechsstellige Code.</p>
-<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center">
-<button type="button" onClick="{{resend}}" style="font-family: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 0; border: 0; background: none; color: #1456C8; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Code erneut senden</button>
+<input id="lg-code" class="obin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{code}}" onChange="{{setCode}}" aria-invalid="{{codeBad}}" aria-describedby="lg-code-msg" style="{{codeStyle}}">
+<p id="lg-code-msg" role="status" style="{{codeMsgStyle}}">{{codeMsg}}</p>
+<button type="button" role="checkbox" aria-checked="{{keepStr}}" onClick="{{toggleKeep}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 6px 0 14px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 16px; color: #14212B; cursor: pointer; text-align: left"><span aria-hidden="true" style="{{keepBox}}"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="{{keepTick}}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span>Auf diesem Gerät angemeldet bleiben</button>
+<button type="submit" aria-busy="{{busyStr}}" style="{{sendStyle}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="lgspin" aria-hidden="true"></span></sc-if>{{loginLabel}}</button>
+</form>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center">
+<button type="button" onClick="{{resend}}" aria-disabled="{{waitStr}}" style="{{resendStyle}}">{{resendLabel}}</button>
 <span aria-live="polite" style="font-size: 14px; color: #116B33; font-weight: 700">{{resentText}}</span>
 </div>
-<div style="margin-top: 22px; display: flex; gap: 12px; align-items: center">
-<button type="button" class="rbtn" onClick="{{back}}" style="font-family: inherit; min-height: 54px; padding: 0 20px; border: 1px solid #C4D1DF; border-radius: 10px; background: none; color: #14212B; font-weight: 800; font-size: 16px; cursor: pointer">Andere Adresse</button>
-<button type="submit" disabled="{{loginOff}}" style="{{loginStyle}}">Anmelden</button>
-</div>
-</form>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #5E6F7D; max-width: 52ch">Nichts angekommen? Schau im Spam-Ordner nach.<sc-if value="{{isTp}}" hint-placeholder-val="{{ true }}"> <a href="#" data-ph="Hilfe, wenn die Adresse nicht mehr stimmt" style="display: inline-block; padding: 12px 0; color: #1456C8; font-weight: 700; text-underline-offset: 4px">Adresse stimmt nicht mehr?</a></sc-if></p>
 </section>
 </sc-if>
 
 <sc-if value="{{inTp}}" hint-placeholder-val="{{ false }}">
 <section class="obstep" aria-label="Bereich für Tagespflegepersonen">
-<p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #5E6F7D; overflow-wrap: anywhere">Angemeldet als {{id}}</p>
-<h1 class="obh1" style="margin: 0 0 22px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Hallo Bärenhöhle.</h1>
+<h1 class="obh1 lgh" tabindex="-1" style="margin: 0 0 22px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; outline: none">Hallo Bärenhöhle.</h1>
+<p role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{inMsg}}</p>
 <div style="display: grid; gap: 14px">
 <div style="border: 1px solid #DCE5EF; border-radius: 16px; padding: 20px 22px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between">
 <div style="min-width: 0"><span style="display: inline-block; font-size: 14px; line-height: 1.25; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #DCF5E5; color: #116B33">1 Platz frei ab Februar 2027</span><div style="margin-top: 8px; font-size: 14px; color: #5E6F7D">Zuletzt gemeldet vor 3 Tagen</div></div>
@@ -176,8 +182,8 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 
 <sc-if value="{{inEl}}" hint-placeholder-val="{{ false }}">
 <section class="obstep" aria-label="Bereich für Eltern">
-<p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #5E6F7D; overflow-wrap: anywhere">Angemeldet als {{id}}</p>
-<h1 class="obh1" style="margin: 0 0 22px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Euer Bereich.</h1>
+<h1 class="obh1 lgh" tabindex="-1" style="margin: 0 0 22px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; outline: none">Euer Bereich.</h1>
+<p role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{inMsg}}</p>
 <div style="display: grid; gap: 14px">
 <div style="border: 1px solid #DCE5EF; border-radius: 16px; padding: 20px 22px; background: #FFFFFF">
 <h2 style="margin: 0 0 12px; font-size: 19px; font-weight: 800">Merkliste</h2>
@@ -212,6 +218,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 </sc-if>
 
 </div>
+<footer style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px; font-weight: 700"><a href="#" data-ph="Impressum" style="display: inline-flex; align-items: center; min-height: 44px; color: #5E6F7D; text-decoration: none">Impressum</a><a href="#" data-ph="Datenschutz" style="display: inline-flex; align-items: center; min-height: 44px; color: #5E6F7D; text-decoration: none">Datenschutz</a></footer>
 </main>
 
 <aside class="obpv" style="box-sizing: border-box; min-width: 0; background: #EAF2FE; color: #14212B; padding: 40px clamp(20px, 7%, 72px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px">
@@ -232,7 +239,7 @@ section[id],#anfrage{scroll-margin-top:84px!important}
 <script>
 window.__dcSrc = function (DCLogic) {
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { role: 'tp', step: 0, id: '', code: '', resent: false, ans: {}, saved: [1, 2, 9], alarm: true }; }
+  constructor(p) { super(p); this.state = { role: 'tp', step: 0, id: '', code: '', resent: false, wait: 0, busy: false, err: '', cerr: '', keep: true, ans: {}, saved: [1, 2, 9], alarm: true }; }
   renderVals() {
     const P = 'Privathaushalt', G9 = 'Großtagespflege';
     const L = [
@@ -261,9 +268,20 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
     const set = (o) => this.setState(o);
     const val = (e) => (e && e.target ? String(e.target.value) : '');
     const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
-    const idOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.id), codeOk = st.code.length === 6;
-    const chip = (on) => 'font-family: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 0 18px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (on ? '#1A63D6; background: #1A63D6; color: #FFFFFF' : '#C4D1DF; background: #FFFFFF; color: #14212B');
-    const main = (ok) => 'flex: 1 1 auto; max-width: 320px; font-family: inherit; min-height: 54px; padding: 0 24px; border: 0; border-radius: 10px; font-weight: 800; font-size: 17px; ' + (ok ? 'background: #1A63D6; color: #FFFFFF; cursor: pointer' : 'background: #E8EFF7; color: #5E6F7D; cursor: not-allowed');
+    const idOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(st.id), codeOk = st.code.length === 6, busy = st.busy;
+    const foc = (id) => { if (typeof window !== 'undefined' && window.__dcSrc) setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 30); };
+    const seg = (on) => 'font-family: inherit; font-size: 16px; font-weight: 800; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer; ' + (on ? 'background: #1A63D6; color: #FFFFFF; box-shadow: 0 2px 8px rgba(24,52,90,0.04)' : 'background: none; color: #3D4E5C');
+    const field = (bad) => 'width: 100%; box-sizing: border-box; min-height: 54px; padding: 0 16px; background: #FFFFFF; color: #14212B; border-radius: 12px; font-size: 17px; border: ' + (bad ? '2px solid #C62828' : '1px solid #C4D1DF');
+    const msg = (bad) => 'margin: 10px 0 22px; font-size: 14px; line-height: 1.5; ' + (bad ? 'font-weight: 700; color: #C62828' : 'color: #5E6F7D');
+    const verify = (c) => {
+      if (this.state.busy) return;
+      set({ busy: true, cerr: '' });
+      setTimeout(() => {
+        if (c === '000000') { set({ busy: false, code: '', cerr: 'Der Code stimmt nicht. Prüf die E-Mail oder fordere einen neuen Code an.' }); foc('lg-code'); }
+        else set({ busy: false, step: 2, wait: 0 });
+      }, 800);
+    };
+    const mmss = '0:' + (st.wait < 10 ? '0' : '') + st.wait;
     const FREE = { 1: '1 Platz frei ab Februar 2027', 2: '2 Plätze frei ab sofort', 9: '1 Platz frei ab März 2027' };
     const saved = st.saved.map((i) => ({
       i: i, name: L[i].n, thumb: 'pic a' + i,
@@ -284,18 +302,37 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
     const open = reqs.filter((q) => !q.done).length;
     const on = st.alarm;
     return {
-      is0: step === 0, is1: step === 1, isIn: step === 2, inTp: step === 2 && tp, inEl: step === 2 && !tp, isTp: tp, isEl: !tp,
-      tpSel: tp ? 'true' : 'false', elSel: tp ? 'false' : 'true', tpStyle: chip(tp), elStyle: chip(!tp),
+      is0: step === 0, is1: step === 1, isIn: step === 2, isOut: step !== 2, inTp: step === 2 && tp, inEl: step === 2 && !tp, isTp: tp, isEl: !tp,
+      tpSel: tp ? 'true' : 'false', elSel: tp ? 'false' : 'true', tpStyle: seg(tp), elStyle: seg(!tp),
       setTp: () => set({ role: 'tp' }), setEl: () => set({ role: 'el' }),
-      h0: tp ? 'Anmelden und freie Plätze melden.' : 'Anmelden und den Überblick behalten.',
       p0: tp ? 'Du pflegst dein Profil, meldest freie Plätze und beantwortest Anfragen von Eltern.' : 'Ihr seht eure Merkliste und eure Anfragen und bekommt Bescheid, sobald ein Platz frei wird.',
-      id: st.id, setId: (e) => set({ id: val(e).trim() }), sendOff: !idOk, sendStyle: main(idOk),
-      sendCode: (e) => { stop(e); if (idOk) set({ step: 1, code: '', resent: false }); },
-      code: st.code, setCode: (e) => set({ code: val(e).replace(/\D/g, '').slice(0, 6) }),
-      resend: () => set({ resent: true }), resentText: st.resent ? 'Ein neuer Code ist unterwegs.' : '',
-      back: () => set({ step: 0 }), loginOff: !codeOk, loginStyle: main(codeOk),
-      login: (e) => { stop(e); if (codeOk) set({ step: 2 }); },
-      logout: () => set({ step: 0, code: '', resent: false }),
+      id: st.id, initial: st.id.charAt(0) || '?', setId: (e) => set({ id: val(e).trim(), err: '' }),
+      idBad: st.err ? 'true' : 'false', idStyle: field(!!st.err), idMsgStyle: msg(!!st.err),
+      idMsg: st.err || 'Wir schicken einen sechsstelligen Code an diese Adresse.',
+      busy: busy, busyStr: busy ? 'true' : 'false',
+      sendStyle: 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 320px; box-sizing: border-box; font-family: inherit; min-height: 54px; padding: 0 24px; border: 0; border-radius: 10px; font-weight: 800; font-size: 17px; background: #1A63D6; color: #FFFFFF; cursor: ' + (busy ? 'progress; opacity: 0.8' : 'pointer'),
+      sendLabel: busy ? 'Code wird gesendet …' : 'Code senden', loginLabel: busy ? 'Wird geprüft …' : 'Anmelden',
+      sendCode: (e) => {
+        stop(e); if (busy) return;
+        if (!idOk) { set({ err: st.id ? 'Das ist keine gültige E-Mail-Adresse. Prüf bitte die Schreibweise.' : 'Trag deine E-Mail-Adresse ein.' }); foc('lg-id'); return; }
+        set({ busy: true, err: '' });
+        setTimeout(() => set({ busy: false, step: 1, code: '', cerr: '', resent: false, wait: 30 }), 800);
+      },
+      code: st.code, codeBad: st.cerr ? 'true' : 'false',
+      codeStyle: "width: 100%; max-width: 300px; box-sizing: border-box; min-height: 72px; padding: 0 0 0 0.45em; text-align: center; background: #FFFFFF; color: #14212B; border-radius: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 0.45em; border: " + (st.cerr ? '2px solid #C62828' : '1px solid #C4D1DF'),
+      codeMsgStyle: msg(!!st.cerr).replace('margin: 10px 0 22px', 'margin: 10px 0 0'),
+      codeMsg: st.cerr || 'Entwurf: Es wird keine E-Mail verschickt. Jeder sechsstellige Code funktioniert, 000000 zeigt die Fehlermeldung.',
+      setCode: (e) => { const c = val(e).replace(/\D/g, '').slice(0, 6); set({ code: c, cerr: '' }); if (c.length === 6) verify(c); },
+      login: (e) => { stop(e); if (busy) return; if (!codeOk) { set({ cerr: 'Gib die sechs Ziffern aus der E-Mail ein.' }); foc('lg-code'); return; } verify(st.code); },
+      keepStr: st.keep ? 'true' : 'false', toggleKeep: () => set({ keep: !st.keep }), keepTick: st.keep ? '#EAF2FE' : 'rgba(24,52,90,0.00)',
+      keepBox: 'flex: none; width: 24px; height: 24px; border-radius: 7px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (st.keep ? 'background: #15803D; border: 2px solid #15803D' : 'background: #FFFFFF; border: 2px solid #7A8997'),
+      resend: () => { if (st.wait > 0) return; set({ resent: true, wait: 30, cerr: '', code: '' }); foc('lg-code'); },
+      waitStr: st.wait > 0 ? 'true' : 'false', resendLabel: st.wait > 0 ? 'Neuer Code möglich in ' + mmss : 'Code erneut senden',
+      resendStyle: 'font-family: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 0; border: 0; background: none; ' + (st.wait > 0 ? 'color: #5E6F7D; cursor: default' : 'color: #1456C8; text-decoration: underline; text-underline-offset: 4px; cursor: pointer'),
+      resentText: st.resent && st.wait > 24 ? 'Ein neuer Code ist unterwegs.' : '',
+      back: () => set({ step: 0, busy: false, cerr: '' }),
+      logout: () => set({ step: 0, code: '', resent: false, wait: 0, busy: false }),
+      inMsg: 'Du bist angemeldet.',
       reqs: reqs, openLabel: open === 0 ? 'Alle beantwortet' : open === 1 ? '1 offen' : open + ' offen',
       saved: saved, noSaved: saved.length === 0,
       alarmOn: on ? 'true' : 'false', toggleAlarm: () => set({ alarm: !on }),
@@ -307,6 +344,19 @@ const st = this.state, step = st.step, tp = st.role === 'tp';
       sideTitle: tp ? 'Nach dem Anmelden' : 'Das habt ihr davon',
       side: tp ? ['Freie Plätze in zehn Sekunden melden', 'Anfragen von Eltern an einem Ort', 'Profil jederzeit ändern, auch am Handy'] : ['Tagespflegen merken und vergleichen', 'Sehen, wer schon geantwortet hat', 'Bescheid bekommen, wenn ein Platz frei wird']
     };
+  }
+  componentDidMount() {
+    this._step = this.state.step;
+    this._tick = setInterval(() => { if (this.state.wait > 0) this.setState({ wait: this.state.wait - 1 }); }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._tick); }
+  componentDidUpdate() {
+    const s = this.state.step;
+    if (s === this._step) return;
+    this._step = s;
+    if (typeof window === 'undefined' || !window.__dcSrc) return;
+    const el = s === 2 ? document.querySelector('.lgh') : document.getElementById(s === 1 ? 'lg-code' : 'lg-id');
+    if (el) el.focus();
   }
 }
 return Component;
